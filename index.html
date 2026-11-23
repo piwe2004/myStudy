@@ -39,13 +39,25 @@
             <div class="quiz-content">
                 <div id="question-text"></div>
                 <div id="options-box" class="options-list"></div>
-                <div id="result-box" hidden></div>
             </div>
 
-            <div class="bottom-bar">
-                <button id="next-btn" onclick="nextQuestion()" hidden>다음 문제</button>
+            <div class="bottom-bar" id="bottom-bar" hidden>
+                <button class="secondary-btn" onclick="openResult()">해설 보기</button>
+                <button class="primary-btn" onclick="nextQuestion()">다음 문제</button>
             </div>
         </section>
+
+        <!-- 정답/해설 팝업 -->
+        <div id="result-modal" class="modal" hidden>
+            <div class="modal-backdrop" onclick="closeResult()"></div>
+            <div class="modal-sheet" role="dialog" aria-modal="true">
+                <div id="result-box"></div>
+                <div class="modal-actions">
+                    <button class="secondary-btn" onclick="closeResult()">문제 보기</button>
+                    <button id="next-btn" class="primary-btn" onclick="nextQuestion()">다음 문제</button>
+                </div>
+            </div>
+        </div>
 
         <!-- 결과 -->
         <section id="score-screen" hidden>

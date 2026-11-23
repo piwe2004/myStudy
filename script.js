@@ -138,8 +138,8 @@ function showQuestion() {
         optionsBox.appendChild(btn);
     });
 
-    document.getElementById('next-btn').hidden = true;
-    document.getElementById('result-box').hidden = true;
+    document.getElementById('bottom-bar').hidden = true;
+    closeResult();
 }
 
 // 6. 정답 체크 (해설은 textContent로 넣어서 <header> 같은 글자가 사라지지 않게)
@@ -164,12 +164,24 @@ function checkAnswer(clickedBtn, selectedIndex, q) {
     }
     allButtons[q.answer].classList.add('correct');
     body.textContent = q.explanation;
-    resultBox.hidden = false;
 
-    const nextBtn = document.getElementById('next-btn');
-    nextBtn.textContent = currentIdx === currentQuestions.length - 1 ? '결과 보기' : '다음 문제';
-    nextBtn.hidden = false;
-    resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const isLast = currentIdx === currentQuestions.length - 1;
+    document.querySelectorAll('#next-btn, #bottom-bar .primary-btn').forEach(btn => {
+        btn.textContent = isLast ? '결과 보기' : '다음 문제';
+    });
+    document.getElementById('bottom-bar').hidden = false;
+    openResult();
+}
+
+// 정답/해설 팝업 열고 닫기
+function openResult() {
+    document.getElementById('result-modal').hidden = false;
+    document.body.classList.add('modal-open');
+}
+
+function closeResult() {
+    document.getElementById('result-modal').hidden = true;
+    document.body.classList.remove('modal-open');
 }
 
 // 7. 다음 문제
@@ -193,6 +205,7 @@ function showScoreScreen() {
 
 // 9. 홈으로
 function goHome() {
+    closeResult();
     show('home-screen');
 }
 
@@ -210,8 +223,9 @@ function show(id) {
 // PC: 숫자키 1~4로 보기 선택, Enter로 다음 문제
 document.addEventListener('keydown', e => {
     if (document.getElementById('quiz-screen').hidden) return;
-    const nextBtn = document.getElementById('next-btn');
-    if (e.key === 'Enter' && !nextBtn.hidden) nextQuestion();
+    const answered = !document.getElementById('bottom-bar').hidden;
+    if (e.key === 'Enter' && answered) nextQuestion();
+    if (e.key === 'Escape') closeResult();
     const opt = document.querySelectorAll('.option-btn')[e.key - 1];
     if (opt && !opt.disabled) opt.click();
 });

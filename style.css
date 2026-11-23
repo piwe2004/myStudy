@@ -206,26 +206,93 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .option-btn.wrong { background: var(--red-soft); border-color: var(--red); }
 .option-btn.wrong .num { background: var(--red); color: #fff; }
 
+/* ---------- 정답/해설 팝업 ---------- */
+body.modal-open { overflow: hidden; }
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    animation: fade .2s ease;
+}
+
+.modal-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 80dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    padding: 28px 20px calc(16px + env(safe-area-inset-bottom));
+    animation: slideUp .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (min-width: 600px) {
+    .modal { align-items: center; padding: 20px; }
+    .modal-sheet { border-radius: 22px; padding-bottom: 20px; }
+}
+
 #result-box {
-    margin-top: 20px;
-    padding: 18px 20px;
-    border-radius: 14px;
-    background: var(--surface-2);
-    line-height: 1.65;
+    overflow-y: auto;
+    line-height: 1.7;
     color: var(--text-2);
-    animation: fadeIn .25s ease;
 }
 
-#result-box strong { display: block; margin-bottom: 6px; font-size: 1.05rem; }
+#result-box strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+#result-box strong::before {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1rem;
+}
+
 .correct-box strong { color: var(--green); }
+.correct-box strong::before { content: '✓'; background: var(--green); }
 .wrong-box strong { color: var(--red); }
-#result-box p { white-space: pre-wrap; }
-#result-box .answer { margin-bottom: 8px; font-weight: 600; color: var(--text); }
+.wrong-box strong::before { content: '✕'; background: var(--red); }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
+#result-box p { white-space: pre-wrap; }
+
+#result-box .answer {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    font-weight: 600;
+    color: var(--text);
 }
+
+.modal-actions, .bottom-bar { display: flex; gap: 8px; }
+.modal-actions { margin-top: 20px; }
+
+@keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+@keyframes fade { from { opacity: 0; } }
 
 .bottom-bar {
     position: sticky;
@@ -234,18 +301,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
     background: linear-gradient(transparent, var(--surface) 30%);
 }
 
-#next-btn, .primary-btn {
-    width: 100%;
+.primary-btn, .secondary-btn {
     height: 54px;
     border-radius: 14px;
-    background: var(--primary);
-    color: #fff;
     font-size: 1.05rem;
     font-weight: 700;
     transition: filter .15s;
 }
 
-#next-btn:active, .primary-btn:active { filter: brightness(.92); }
+.primary-btn { width: 100%; flex: 1; background: var(--primary); color: #fff; }
+.secondary-btn { flex: 0 0 auto; padding: 0 18px; background: var(--surface-2); color: var(--text-2); }
+.primary-btn:active, .secondary-btn:active { filter: brightness(.92); }
 
 /* ---------- 결과 ---------- */
 #score-screen { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
